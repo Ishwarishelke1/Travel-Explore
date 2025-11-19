@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Travel Explore</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+<nav class="navbar">
+<div class="logo">TravelExplore</div>
+<ul class="nav-links" id="navLinks">
+<li><a href="#home">Home</a></li>
+<li><a href="#destinations">Destinations</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+<div class="menu-icon" onclick="toggleMenu()">☰</div>
+</nav>
+</header>
+
+
+<section class="hero" id="home">
+<div class="hero-text">
+<h1>Explore the World</h1>
+<p>Your adventure begins here. Discover new destinations.</p>
+<a href="#destinations" class="btn">Start Exploring</a>
+</div>
+</section>
+
+
+<section class="search">
+<h2>Search Any Place</h2>
+<input type="text" id="searchInput" placeholder="Enter place name (e.g., Paris)" />
+<button onclick="searchPlacePhoto()">Search</button>
+
+<img id="placeImage" style="width:40%; margin-top:20px;">
+<div id="searchResult" class="search-output"></div>
+</section>
+
+
+<section class="destinations" id="destinations">
+<h2>Popular Destinations</h2>
+<div class="card-container">
+<div class="card">
+<img src="https://images.pexels.com/photos/2486168/pexels-photo-2486168.jpeg" alt="Maldives" />
+<h3>Maldives</h3>
+<p>Experience beautiful beaches and crystal clear waters.</p>
+</div>
+<div class="card">
+<img src="paris.jpeg" alt="Paris" />
+<h3>Paris</h3>
+<p>The city of love, art, and breathtaking architecture.</p>
+</div>
+<div class="card">
+<img src="japan.jpg" alt="Japan" />
+<h3>Japan</h3>
+<p>A perfect blend of tradition, culture, and technology.</p>
+</div>
+</div>
+</section>
+
+
+<section class="about" id="about">
+<h2>About Us</h2>
+<p>We help travelers find the best destinations and experiences. Our mission is to make travel easier and more exciting for everyone.</p>
+</section>
+
+
+<textarea placeholder="Message" required></textarea>
+<button type="submit" class="btn">Send Message</button>
+</form>
+</section>
+
+
+<section class="blogs" id="blogs">
+<h2>Travel Blogs</h2>
+<div class="blog-container">
+<div class="blog-card">
+<img src="https://images.pexels.com/photos/1483053/pexels-photo-1483053.jpeg" alt="Blog 1">
+<h3>Top 10 Places to Visit in 2025</h3>
+<p>Discover the most trending destinations to explore this year.</p>
+</div>
+<div class="blog-card">
+<img src="https://images.pexels.com/photos/2679814/pexels-photo-2679814.jpeg" alt="Blog 2">
+<h3>How to Travel on a Budget</h3>
+<p>Tips to plan an affordable and memorable travel experience.</p>
+</div>
+</div>
+</section>
+
+
+<section class="gallery" id="gallery">
+<h2>Image Gallery</h2>
+<div class="gallery-grid">
+<img src="https://images.pexels.com/photos/459225/pexels-photo-459225.jpeg" />
+<img src="https://images.pexels.com/photos/237272/pexels-photo-237272.jpeg" />
+<img src="https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg" />
+<img src="https://images.pexels.com/photos/21014/pexels-photo.jpg" />
+<img src="https://images.pexels.com/photos/1005417/pexels-photo-1005417.jpeg" />
+<img src="https://images.pexels.com/photos/2082103/pexels-photo-2082103.jpeg" />
+</div>
+</section>
+
+
+<footer>
+<p>© 2025 TravelExplore | All rights reserved.</p>
+</footer>
+
+
+<script src="script.js">
+const places = {
+maldives: {
+image: "https://images.pexels.com/photos/2486168/pexels-photo-2486168.jpeg",
+stay: "Sunset Beach Resort, Maldives"
+},
+paris: {
+image: "https://images.pexels.com/photos/338504/pexels-photo-338504.jpeg",
+stay: "Eiffel View Hotel, Paris"
+},
+japan: {
+image: "https://images.pexels.com/photos/2082103/pexels-photo-2082103.jpeg",
+stay: "Tokyo Central Stay Inn"
+}
+};
+
+
+function searchPlace() {
+const query = document.getElementById("searchInput").value.toLowerCase();
+const resultSection = document.getElementById("searchResult");
+
+
+if (places[query]) {
+resultSection.innerHTML = `
+<h2>Search Result</h2>
+<img src="${places[query].image}" class="search-img" />
+<h3>Recommended Stay: ${places[query].stay}</h3>
+`;
+} else {
+resultSection.innerHTML = `<p>No results found. Try Maldives, Paris or Japan.</p>`;
+}
+}
+
+
+</script>
+</body>
+</html>
